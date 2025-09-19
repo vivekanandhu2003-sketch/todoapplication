@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 0;
+  }
+
+  .contact-container {
+    max-width: 600px;
+    margin: 80px auto;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0px 6px 18px rgba(0,0,0,0.1);
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+  }
+
+  .contact-container h2 {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .contact-container h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #007bff;
+    margin: 10px auto 0;
+    border-radius: 2px;
+  }
+
+  .contact-container p {
+    font-size: 1.1rem;
+    color: #555;
+    margin: 15px 0;
+  }
+
+  .contact-container strong {
+    color: #007bff;
+    font-weight: 600;
+  }
+
+  .email-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #28a745;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+  }
+
+  .email-btn:hover {
+    background: #1e7e34;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<div class="contact-container">
+  <h2>Contact</h2>
+  <p>You can reach us at <strong>support@todoapp.com</strong></p>
+  <a href="mailto:support@todoapp.com" class="email-btn">Send Email</a>
+</div>
+{% endblock %}

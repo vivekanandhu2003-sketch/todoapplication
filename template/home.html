@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #e3f2fd, #ffffff);
+    margin: 0;
+    padding: 0;
+  }
+
+  .welcome-container {
+    max-width: 700px;
+    margin: 80px auto;
+    padding: 40px;
+    text-align: center;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0px 6px 20px rgba(0,0,0,0.1);
+    animation: fadeIn 1.2s ease-in-out;
+  }
+
+  .welcome-container h1 {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
+  }
+
+  .welcome-container p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 30px;
+  }
+
+  .welcome-container a {
+    display: inline-block;
+    padding: 12px 25px;
+    margin: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+  }
+
+  .btn-primary {
+    background: #007bff;
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: #0056b3;
+  }
+
+  .btn-success {
+    background: #28a745;
+    color: white;
+  }
+
+  .btn-success:hover {
+    background: #1e7e34;
+  }
+
+  .btn-warning {
+    background: #ffc107;
+    color: #212529;
+  }
+
+  .btn-warning:hover {
+    background: #e0a800;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<div class="welcome-container">
+    <h1>Welcome to ToDo App</h1>
+    <p class="lead">Manage your tasks effectively with authentication and simple UI.</p>
+    {% if user.is_authenticated %}
+        <a href="{% url 'task-list' %}" class="btn btn-primary">View My Tasks</a>
+    {% else %}
+        <a href="{% url 'login' %}" class="btn btn-success">Login</a>
+        <a href="{% url 'signup' %}" class="btn btn-warning">Signup</a>
+    {% endif %}
+</div>
+{% endblock %}
